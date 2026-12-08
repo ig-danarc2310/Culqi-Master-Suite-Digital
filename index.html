@@ -252,6 +252,32 @@
             background: rgba(128,128,128,0.1);
         }
         .fullscreen-btn svg { width: 16px; height: 16px; fill: currentColor; }
+
+        /* Botón sutil E para configurar horarios semanales en esquina inferior derecha */
+        .schedule-edit-btn {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            background: transparent;
+            border: none;
+            color: var(--text-dim);
+            cursor: pointer;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            font-family: system-ui, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.2s, background 0.2s;
+            z-index: 10;
+            line-height: 1;
+        }
+        .schedule-edit-btn:hover {
+            color: var(--accent);
+            background: rgba(128,128,128,0.1);
+        }
         
         /* Controles Entrada, Almuerzo, Salida */
         .timer-carousel { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; overflow: hidden;}
@@ -281,19 +307,35 @@
             flex-direction: column;
             align-items: center; 
         }
-        
-        .timer-col-right {
-            display: flex;
-            flex-direction: column;
-            align-items: center; 
-            justify-content: center;
-        }
 
         .label-s { font-size: 0.95rem; font-weight: bold; color: var(--text-dim); text-transform: uppercase; margin-bottom: 2px;}
         .time-label { font-size: 0.8rem; font-weight: bold; color: var(--text-dim); margin-bottom: 4px; text-transform: uppercase; }
         .time-input-custom { background: transparent !important; border: 1px solid var(--btn-border) !important; color: var(--text) !important; font-size: 0.9rem; padding: 4px 6px; width: 85px; text-align: center; border-radius: 6px; font-family: 'Consolas', monospace; -webkit-appearance: none; appearance: none; }
         .time-input-custom::-webkit-calendar-picker-indicator { display: none !important; -webkit-appearance: none; }
         .time-input-custom::-webkit-inner-spin-button { display: none !important; -webkit-appearance: none; }
+
+        /* Tabla de Horarios Semanales Tipo Hoja de Cálculo */
+        .schedule-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; user-select: none; }
+        .schedule-table th { text-align: center; padding: 6px 4px; color: var(--text-dim); border-bottom: 1px solid var(--border); text-transform: uppercase; font-size: 0.75rem; cursor: pointer; transition: color 0.15s, background 0.15s; border-radius: 4px; }
+        .schedule-table th:hover { color: var(--accent); background: rgba(59, 130, 246, 0.08); }
+        .schedule-table th:first-child { text-align: left; cursor: default; }
+        .schedule-table th:first-child:hover { color: var(--text-dim); background: transparent; }
+        .schedule-table td { padding: 4px 3px; border-bottom: 1px solid var(--border); text-align: center; }
+        .schedule-table td:first-child { text-align: left; font-weight: bold; cursor: pointer; padding-left: 6px; border-radius: 4px; transition: color 0.15s, background 0.15s; }
+        .schedule-table td:first-child:hover { color: var(--accent); background: rgba(59, 130, 246, 0.08); }
+        .schedule-table tr.today-row { background: rgba(59, 130, 246, 0.06); }
+        .schedule-table tr.today-row td:first-child { color: var(--accent); }
+        .sch-cell-box { display: inline-flex; align-items: center; border: 1px solid var(--border); border-radius: 6px; background: var(--input-bg); padding: 2px 4px; gap: 3px; transition: border-color 0.15s, box-shadow 0.15s, background 0.15s; position: relative; }
+        .sch-cell-box.selected { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25); background: rgba(59, 130, 246, 0.1); }
+        .sch-cell-box.copied-source { border-style: dashed; border-color: var(--success); }
+        .schedule-time-text { background: transparent; border: none; color: var(--text); font-size: 0.85rem; width: 54px; text-align: center; font-family: 'Consolas', monospace; padding: 3px 0; }
+        .sch-picker-wrap { position: relative; width: 20px; height: 22px; display: inline-flex; align-items: center; justify-content: center; border-left: 1px solid var(--border); padding-left: 3px; cursor: pointer; color: var(--text-dim); }
+        .sch-picker-wrap:hover { color: var(--accent); }
+        .sch-picker-native { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+        .sch-toolbar { display: flex; gap: 5px; flex-wrap: wrap; justify-content: center; background: var(--input-bg); padding: 6px; border-radius: 8px; border: 1px solid var(--border); }
+        .btn-sch-tool { background: var(--surface); border: 1px solid var(--border); color: var(--text); font-size: 0.72rem; font-weight: bold; padding: 5px 8px; border-radius: 6px; cursor: pointer; text-transform: uppercase; transition: all 0.15s; }
+        .btn-sch-tool:hover { border-color: var(--accent); color: var(--accent); }
+        .sch-status-bar { font-size: 0.75rem; color: var(--text-dim); text-align: center; font-family: 'Consolas', monospace; min-height: 18px; }
 
         .clock-v { font-family: 'Consolas', monospace; font-size: 1.9rem; font-weight: bold; letter-spacing: 1px; }
         .c-eod { color: var(--success); }
@@ -343,7 +385,7 @@
         .btn-1h { background: var(--accent); }
         .btn-10m { background: #607d8b; }
 
-        /* TABS DE CHATS COMPACTOS */
+        /* TABS DE CHATS COMPACTOS (SIN TEMPORIZADOR DE 5M) */
         #chatTabsContainer {
             display: flex;
             gap: 5px;
@@ -361,7 +403,7 @@
             overflow: hidden; 
             transition: 0.2s;
         }
-        .chat-timer-tab-wrapper.active { border-color: var(--accent); }
+        .chat-timer-tab-wrapper.active { border-color: var(--accent); border-width: 2px; }
         
         .chat-timer-tab-wrapper .tab-btn { 
             flex: 1; 
@@ -374,45 +416,8 @@
             cursor: pointer; 
             text-transform: uppercase; 
             transition: 0.2s; 
-            border-right: 1px solid var(--btn-border);
         }
-        .chat-timer-tab-wrapper.active .tab-btn { color: var(--accent); border-right-color: var(--accent);}
-        
-        .chat-timer-btn { 
-            background: rgba(128,128,128,0.1); 
-            border: none; 
-            color: var(--text); 
-            padding: 8px; 
-            font-size: 1.1rem; 
-            font-weight: bold; 
-            cursor: pointer; 
-            transition: 0.2s; 
-            position: relative; 
-            min-width: 65px; 
-            font-family: 'Consolas', monospace;
-        }
-        .chat-timer-btn:hover { background: rgba(128,128,128,0.2); color: var(--accent); }
-        .chat-timer-btn.active { background: var(--accent); color: white; box-shadow: inset 0 0 8px rgba(0,0,0,0.2); }
-        
-        .chat-timer-btn::after {
-            content: attr(data-time-preview);
-            position: absolute;
-            bottom: calc(100% + 5px);
-            left: 50%;
-            transform: translateX(-50%);
-            background-color: var(--text);
-            color: var(--bg);
-            padding: 4px 8px;
-            border-radius: 4px;
-            font-size: 0.8rem;
-            white-space: nowrap;
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 0.2s ease;
-            pointer-events: none;
-            z-index: 10;
-        }
-        .chat-timer-btn:hover::after { opacity: 1; visibility: visible; }
+        .chat-timer-tab-wrapper.active .tab-btn { color: var(--accent); }
         
         .btn-add-chat { 
             background: transparent; 
@@ -442,18 +447,20 @@
                 min-width: 0;
             }
             .dual-col-timer { gap: 5px; }
-            .clock-v { font-size: 1.4rem; }
+            .clock-v { font-size: 1.5rem; }
             #display-gen { font-size: 1.6rem; }
             .btn-t-unified { padding: 4px; font-size: 0.75rem; }
             .timer-actions-col { min-width: 50px; }
             
             #chatTabsContainer { 
                 flex-wrap: nowrap; 
-                gap: 3px;
+                gap: 4px;
             }
-            .chat-timer-tab-wrapper .tab-btn { padding: 6px 4px; font-size: 0.7rem; }
-            .chat-timer-btn { padding: 6px 4px; min-width: 50px; font-size: 0.9rem; }
+            .chat-timer-tab-wrapper .tab-btn { padding: 7px 4px; font-size: 0.75rem; }
             .btn-add-chat { width: 30px; }
+
+            .schedule-time-text { width: 46px; font-size: 0.78rem; }
+            .sch-cell-box { padding: 1px 3px; gap: 2px; }
         }
 
         .f-row { display: flex; gap: var(--gap); flex-wrap: wrap;}
@@ -621,11 +628,15 @@
         .step { margin-bottom: 6px; padding-left: 15px; position: relative; }
         .step::before { content: "-"; position: absolute; left: 0; color: var(--accent); font-weight: bold; }
 
-        /* === HERRAMIENTA 4: TIPIFICADOR === */
+        /* === HERRAMIENTA 4: TIPIFICADOR DINÁMICO === */
         .category-title { font-size: 0.9rem; font-weight: bold; color: var(--text-dim); text-transform: uppercase; margin: 15px 0 5px 0; display: flex; align-items: center; gap: 10px; }
+        .category-title:first-child { margin-top: 5px; }
         .category-title::after { content: ""; flex: 1; height: 1px; background: var(--border); }
-        .grid-buttons { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
-        .btn-tip { background: rgba(128,128,128,0.05); border: 1px solid var(--border); color: var(--text); padding: 12px 14px; border-radius: 8px; cursor: pointer; font-size: 1rem; text-align: left; display: flex; justify-content: space-between; align-items: center; transition: 0.3s; }
+        .grid-buttons { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+        .btn-tip { background: rgba(128,128,128,0.05); border: 1px solid var(--border); color: var(--text); padding: 12px 14px; border-radius: 8px; cursor: pointer; font-size: 0.95rem; text-align: left; display: flex; justify-content: space-between; align-items: center; gap: 8px; transition: 0.2s; position: relative; }
+        .btn-tip:hover { transform: translateY(-1px); }
+        .btn-tip .tip-copy-badge { font-size: 0.7rem; font-weight: bold; color: var(--accent); opacity: 0; transition: opacity 0.2s; flex-shrink: 0; }
+        .btn-tip:hover .tip-copy-badge { opacity: 1; }
         .cat-consulta:hover { border-color: var(--accent); background: rgba(59, 130, 246, 0.1); }
         .cat-solicitud:hover { border-color: var(--success); background: rgba(16, 185, 129, 0.1); }
         .cat-reclamo:hover { border-color: var(--warning); background: rgba(245, 158, 11, 0.1); }
@@ -723,6 +734,68 @@
         <div id="fs-timer">00:00:00</div>
     </div>
 
+    <!-- MODAL HORARIOS DE LUNES A DOMINGO (TIPO HOJA DE CÁLCULO) -->
+    <div class="modal-overlay" id="scheduleModal">
+        <div class="modal-content" style="max-width: 490px;">
+            <div class="modal-title">HORARIOS SEMANALES</div>
+            <div id="scheduleTodayHint" style="font-size: 0.8rem; color: var(--text-dim); text-align: center;">Sincronizado con el día actual</div>
+            <div class="sch-toolbar">
+                <button type="button" class="btn-sch-tool" onclick="copySelectedScheduleCells()" title="Atajo: Ctrl+C">Copiar</button>
+                <button type="button" class="btn-sch-tool" onclick="pasteSelectedScheduleCells()" title="Atajo: Ctrl+V">Pegar</button>
+                <button type="button" class="btn-sch-tool" onclick="fillScheduleColumnFromActive()" title="Copia la celda activa en toda su columna">Pegar en Columna</button>
+                <button type="button" class="btn-sch-tool" onclick="fillScheduleRowFromActive()" title="Copia la celda activa en toda su fila">Pegar en Fila</button>
+            </div>
+            <div id="scheduleStatusInfo" class="sch-status-bar">Arrastra sobre las celdas o haz clic en encabezados para seleccionar.</div>
+            <div style="overflow-x: auto;">
+                <table class="schedule-table" id="scheduleSpreadsheetTable">
+                    <thead>
+                        <tr>
+                            <th>Día</th>
+                            <th onclick="selectScheduleCol(0)" title="Clic para seleccionar toda la columna Entrada">Entrada</th>
+                            <th onclick="selectScheduleCol(1)" title="Clic para seleccionar toda la columna Almuerzo">Almuerzo</th>
+                            <th onclick="selectScheduleCol(2)" title="Clic para seleccionar toda la columna Salida">Salida</th>
+                        </tr>
+                    </thead>
+                    <tbody id="scheduleTableBody">
+                        <!-- Filas generadas dinámicamente de Lunes a Domingo -->
+                    </tbody>
+                </table>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn-modal btn-modal-cancel" onclick="closeScheduleModal()">CANCELAR</button>
+                <button type="button" class="btn-modal btn-modal-save" onclick="saveWeeklySchedule()">GUARDAR</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL TIPIFICACIÓN RÁPIDA -->
+    <div class="modal-overlay" id="tipModal">
+        <div class="modal-content">
+            <div class="modal-title" id="tipModalHeaderTitle">NUEVA TIPIFICACIÓN</div>
+            <input type="hidden" id="tipModalId">
+            <div>
+                <label class="f-label">Agrupación / Categoría *</label>
+                <input type="text" id="tipModalGroup" class="modal-input" list="tipGroupSuggestions" placeholder="Ej: Consultas, Solicitudes, Reclamos / Incidencias...">
+                <datalist id="tipGroupSuggestions"></datalist>
+            </div>
+            <div>
+                <label class="f-label">Título Visible *</label>
+                <input type="text" id="tipModalTitleInput" class="modal-input" placeholder="Ej: Consulta abono">
+            </div>
+            <div>
+                <label class="f-label">Contenido Oculto (Se verá solo al copiar y pegar) *</label>
+                <textarea id="tipModalContentInput" class="modal-textarea" placeholder="Escribe el texto que se copiará al portapapeles..."></textarea>
+            </div>
+            <div class="modal-actions">
+                <div class="modal-actions-left">
+                    <button id="btnModalDeleteTip" type="button" class="btn-modal btn-modal-delete" style="display:none;" onclick="requestDeleteCurrentTip()">ELIMINAR</button>
+                </div>
+                <button type="button" class="btn-modal btn-modal-cancel" onclick="closeTipModal()">CANCELAR</button>
+                <button type="button" class="btn-modal btn-modal-save" onclick="saveTipTemplate()">GUARDAR</button>
+            </div>
+        </div>
+    </div>
+
     <!-- MODAL CONFIRMACION GLOBAL -->
     <div class="modal-overlay" id="confirmModal">
         <div class="modal-content" style="max-width: 400px;">
@@ -778,6 +851,9 @@
                     <button class="fullscreen-btn" onclick="openFullscreenCarousel()" title="Ver en pantalla completa">
                         <svg viewBox="0 0 24 24"><path d="M5 5h5v2H7v3H5V5zm9 0h5v5h-2V7h-3V5zm5 9h2v5h-5v-2h3v-3zm-9 3H5v-5h2v3h3v2z"/></svg>
                     </button>
+
+                    <!-- Botón sutil E para configurar horarios de Lunes a Domingo -->
+                    <button class="schedule-edit-btn" onclick="openScheduleModal()" title="Configurar horarios semanales">E</button>
                     
                     <!-- LÓGICA DE NAVEGACIÓN POR RUEDA DEL MOUSE (SCROLL) -->
                     <div class="timer-carousel carousel-scroll-area" id="mainCarouselArea" title="Usa la rueda del mouse aquí para cambiar">
@@ -787,10 +863,6 @@
                                 <div class="timer-col-left">
                                     <span class="label-s">Entrada</span>
                                     <div id="entryDisplay" class="clock-v c-eod" style="color: var(--accent);">00:00:00</div>
-                                </div>
-                                <div class="timer-col-right">
-                                    <span class="time-label">Hora</span>
-                                    <input type="time" id="entryTime" class="time-input-custom" onchange="updateCountdownTarget(1)">
                                 </div>
                             </div>
                         </div>
@@ -802,10 +874,6 @@
                                     <span class="label-s">Almuerzo</span>
                                     <div id="lunchDisplay" class="clock-v c-eod" style="color: var(--warning);">00:00:00</div>
                                 </div>
-                                <div class="timer-col-right">
-                                    <span class="time-label">Hora</span>
-                                    <input type="time" id="lunchTime" class="time-input-custom" onchange="updateCountdownTarget(2)">
-                                </div>
                             </div>
                         </div>
                         
@@ -815,10 +883,6 @@
                                 <div class="timer-col-left">
                                     <span class="label-s">Salida</span>
                                     <div id="eodDisplay" class="clock-v c-eod">00:00:00</div>
-                                </div>
-                                <div class="timer-col-right">
-                                    <span class="time-label">Hora</span>
-                                    <input type="time" id="eodTime" class="time-input-custom" onchange="updateCountdownTarget(3)">
                                 </div>
                             </div>
                         </div>
@@ -849,15 +913,12 @@
                 <div class="val-tabs" id="chatTabsContainer">
                     <div class="chat-timer-tab-wrapper active" id="tab-wrapper-1">
                         <button id="chatTab1" class="tab-btn" onclick="showChat(1)">Chat 1</button>
-                        <button class="chat-timer-btn" id="btn-chat1" data-time-preview="05:00" onclick="toggleChatTimer(1)">5m</button>
                     </div>
                     <div class="chat-timer-tab-wrapper" id="tab-wrapper-2">
                         <button id="chatTab2" class="tab-btn" onclick="showChat(2)">Chat 2</button>
-                        <button class="chat-timer-btn" id="btn-chat2" data-time-preview="05:00" onclick="toggleChatTimer(2)">5m</button>
                     </div>
                     <div class="chat-timer-tab-wrapper" id="tab-wrapper-3">
                         <button id="chatTab3" class="tab-btn" onclick="showChat(3)">Chat 3</button>
-                        <button class="chat-timer-btn" id="btn-chat3" data-time-preview="05:00" onclick="toggleChatTimer(3)">5m</button>
                     </div>
                     <button class="btn-add-chat" onclick="addNewChat()" title="Agregar nuevo chat">+</button>
                 </div>
@@ -979,7 +1040,7 @@
     <!-- HERRAMIENTA 2: GESTOR DE PLANTILLAS WHATSAPP -->
     <section id="tool-wp-plantillas" class="tool-container">
         <div class="card" id="wpPlantillasCard">
-            <h2>Plantillas de WSP</h2>
+            <h2 onclick="toggleTheme()" title="Cambiar a Modo Claro/Oscuro">Plantillas de WSP</h2>
             
             <div class="wp-tpl-container">
                 <div class="wp-search-row">
@@ -988,9 +1049,9 @@
                         <button type="button" class="btn-clear-search" id="btnWpSearchClear" onclick="clearWpSearch()">X</button>
                     </div>
                     
-                    <!-- NUEVO BOTÓN MENÚ DROPDOWN (MÓDULO 3) -->
+                    <!-- BOTÓN MENÚ DROPDOWN -->
                     <div class="dropdown">
-                        <button class="btn-wp-action" onclick="toggleDropdown()">MENÚ ▼</button>
+                        <button class="btn-wp-action" onclick="toggleDropdown()">MENÚ v</button>
                         <div id="wpMenuDropdown" class="dropdown-content">
                             <button onclick="openWpModal(); toggleDropdown()">Agregar plantilla</button>
                             <button onclick="exportWpTemplates(); toggleDropdown()">Exportar</button>
@@ -1162,59 +1223,33 @@
 
     <!-- HERRAMIENTA 5: TIPIFICADOR -->
     <section id="tool-tipificador" class="tool-container">
-        <div class="card">
+        <div class="card" id="tipificadorCard">
             <h2 onclick="toggleTheme()" title="Cambiar a Modo Claro/Oscuro">Tipificación Rápida</h2>
-            <div class="cismo-label">Copiado con un solo click</div>
+            <div class="cismo-label">Clic izquierdo: copiar contenido oculto | Clic derecho: editar</div>
 
-            <div class="category-title">Consultas</div>
-            <div class="grid-buttons">
-                <button class="btn-tip cat-consulta" onclick="copyTip('Vendedor/a consulta por sus abonos. Se brinda información detallada según sistema.')">
-                    <b>Consulta abono</b>
-                </button>
-                <button class="btn-tip cat-consulta" onclick="copyTip('Vendedor/a consulta por sus transacciones. Se valida estado en plataforma.')">
-                    <b>Consulta transacciones</b>
-                </button>
-                <button class="btn-tip cat-consulta" onclick="copyTip('Vendedor/a consulta por su ticket. Se brinda estado actual del requerimiento.')">
-                    <b>Consulta estado de ticket</b>
-                </button>
-                <button class="btn-tip cat-consulta" onclick="copyTip('Vendedor/a consulta por comisiones. Se procede a explicar el desglose de tasas vigentes.')">
-                    <b>Consulta comisiones</b>
-                </button>
-            </div>
+            <div class="wp-tpl-container">
+                <div class="wp-search-row">
+                    <div class="search-input-wrapper">
+                        <input type="text" id="tipSearchInput" class="wp-search-input" placeholder="Buscar tipificación..." oninput="filterTipTemplates()">
+                        <button type="button" class="btn-clear-search" id="btnTipSearchClear" onclick="clearTipSearch()">X</button>
+                    </div>
 
-            <div class="category-title">Solicitudes</div>
-            <div class="grid-buttons">
-                <button class="btn-tip cat-solicitud" onclick="copyTip('Vendedor/a solicita cambiar correo electrónico.')">
-                    <b>Solicitar cambiar correo</b>
-                </button>
-                <button class="btn-tip cat-solicitud" onclick="copyTip('Vendedor/a solicita cambiar cuenta de banco.')">
-                    <b>Solicita cambiar cta de banco</b>
-                </button>
-                <button class="btn-tip cat-solicitud" onclick="copyTip('Vendedor/a solicita contómetros. Se envía link de pago.')">
-                    <b>Solicita comprar contómetros</b>
-                </button>
-                <button class="btn-tip cat-solicitud" onclick="copyTip('Vendedor/a solicita contómetros. Se genera solicitud de contómetros gratuitos.')">
-                    <b>Solicita contómetros gratuitos</b>
-                </button>
-                <button class="btn-tip cat-solicitud" onclick="copyTip('Vendedor/a solicita comprobante. Se envía comprobante.')">
-                    <b>Solicita comprobante</b>
-                </button>
-            </div>
+                    <!-- BOTÓN MENÚ DROPDOWN TIPIFICADOR -->
+                    <div class="dropdown">
+                        <button class="btn-wp-action" onclick="toggleTipDropdown()">MENÚ v</button>
+                        <div id="tipMenuDropdown" class="dropdown-content">
+                            <button onclick="openTipModal(); toggleTipDropdown()">Agregar tipificación</button>
+                            <button onclick="exportTipTemplates(); toggleTipDropdown()">Exportar</button>
+                            <button onclick="document.getElementById('tipImportFile').click(); toggleTipDropdown()">Importar</button>
+                            <button class="delete-btn" onclick="requestDeleteAllTipTemplates(); toggleTipDropdown()">Eliminar todo</button>
+                        </div>
+                    </div>
+                    <input type="file" id="tipImportFile" style="display:none" accept=".json" onchange="importTipTemplates(event)">
+                </div>
 
-            <div class="category-title">Reclamos / Incidencias</div>
-            <div class="grid-buttons">
-                <button class="btn-tip cat-reclamo" onclick="copyTip('Vendedor/a reclama por no haber recibido su abono. Se ingresa reclamo por medio de ticket.')">
-                    <b>Reclamo por abono no realizado</b>
-                </button>
-                <button class="btn-tip cat-incidencia" onclick="copyTip('Vendedor/a solicita visita técnica. Se genera reporte por falla de terminal.')">
-                    <b>Incidente con visita</b>
-                </button>
-                <button class="btn-tip cat-incidencia" onclick="copyTip('Vendedor/a corta llamada de forma imprevista. Se finaliza gestión.')">
-                    <b>Corta llamada</b>
-                </button>
-                <button class="btn-tip cat-incidencia" onclick="copyTip('Se libera llamada de vendedor/a por no responder al contacto (Llamada silenciosa).')">
-                    <b>Liberación de llamada</b>
-                </button>
+                <div id="tipTemplateList">
+                    <!-- Las tipificaciones agrupadas con contenido oculto se renderizan aquí -->
+                </div>
             </div>
         </div>
     </section>
@@ -1288,10 +1323,7 @@
                 <button class="btn-plantilla btn-principal" onclick="irPrincipal()">Principal</button>
                 <button class="btn-plantilla" onclick="togglePlantilla('cbancaria', this)">C.Bancaria</button>
                 <button class="btn-plantilla" onclick="togglePlantilla('redpos', this)">RedPOS</button>
-                <button class="btn-plantilla" onclick="togglePlantilla('contometros', this)">Compra Contometros</button>
-                <button class="btn-plantilla" onclick="togglePlantilla('gratis_contometros', this)">Gratis Contometros</button>
                 <button class="btn-plantilla" onclick="togglePlantilla('correo', this)">Correo</button>
-                <button class="btn-plantilla" onclick="togglePlantilla('cabono', this)">C.Abono</button>
             </div>
         </div>
 
@@ -1335,8 +1367,8 @@
             </div>
 
             <div id="botonesRapidos">
-                <button class="btn-rapido solicitudes" onclick="copiarSolicitud()">SOLICITUDES</button>
-                <button class="btn-rapido reclamos" onclick="copiarReclamo()">RECLAMOS</button>
+                <button class="btn-rapido solicitudes" onclick="copiarSinEscalamiento()">SIN ESCALAMIENTO</button>
+                <button class="btn-rapido reclamos" onclick="copiarConEscalamiento()">CON ESCALAMIENTO</button>
             </div>
         </div>
 
@@ -1367,9 +1399,17 @@
             closeConfirmModal();
         });
 
-        // === DROPDOWN MENU ===
+        // === DROPDOWN MENUS (WSP Y TIPIFICADOR) ===
         function toggleDropdown() {
+            const tipDd = document.getElementById("tipMenuDropdown");
+            if (tipDd) tipDd.classList.remove("show");
             document.getElementById("wpMenuDropdown").classList.toggle("show");
+        }
+
+        function toggleTipDropdown() {
+            const wpDd = document.getElementById("wpMenuDropdown");
+            if (wpDd) wpDd.classList.remove("show");
+            document.getElementById("tipMenuDropdown").classList.toggle("show");
         }
 
         window.onclick = function(event) {
@@ -1390,11 +1430,8 @@
             localStorage.setItem('unified-theme', document.body.classList.contains('light-mode') ? 'light' : 'dark'); 
         }
         
-        if (localStorage.getItem('unified-theme') === 'light' || 
-            localStorage.getItem('master-suite-theme') === 'light' || 
-            localStorage.getItem('c-theme') === 'light' || 
-            localStorage.getItem('plantillas_l_theme') === 'light') {
-            document.body.classList.add('light-mode');
+        if (localStorage.getItem('unified-theme') === 'dark') {
+            document.body.classList.remove('light-mode');
         } else {
             document.body.classList.add('light-mode');
         }
@@ -1474,6 +1511,354 @@
             currentFullscreenSource = null;
         }
 
+        // === GESTIÓN DE HORARIOS SEMANALES (LUNES A DOMINGO) ===
+        const DAYS_ORDER = [
+            { key: 1, name: 'Lunes' },
+            { key: 2, name: 'Martes' },
+            { key: 3, name: 'Miércoles' },
+            { key: 4, name: 'Jueves' },
+            { key: 5, name: 'Viernes' },
+            { key: 6, name: 'Sábado' },
+            { key: 0, name: 'Domingo' }
+        ];
+
+        function loadWeeklySchedule() {
+            const saved = localStorage.getItem('c-weekly-schedule');
+            if (saved) {
+                try {
+                    const parsed = JSON.parse(saved);
+                    if (parsed && typeof parsed === 'object') return parsed;
+                } catch (e) {}
+            }
+            const defEntry = localStorage.getItem('c-entry') || "08:00";
+            const defLunch = localStorage.getItem('c-lunch') || "13:00";
+            const defEod = localStorage.getItem('c-eod') || "18:00";
+            const initial = {};
+            DAYS_ORDER.forEach(d => {
+                initial[d.key] = {
+                    entry: defEntry,
+                    lunch: defLunch,
+                    eod: defEod
+                };
+            });
+            localStorage.setItem('c-weekly-schedule', JSON.stringify(initial));
+            return initial;
+        }
+
+        let weeklySchedule = loadWeeklySchedule();
+
+        const SCH_COLS = ['entry', 'lunch', 'eod'];
+        const SCH_COL_LABELS = ['Entrada', 'Almuerzo', 'Salida'];
+        let schAnchor = { r: 0, c: 0 };
+        let schFocus = { r: 0, c: 0 };
+        let schSelectedCells = new Set();
+        let schIsDragging = false;
+        let schClipboardValue = null;
+        let schCopiedKey = null;
+
+        function normalizeManualTime(raw) {
+            let v = (raw || '').trim().replace(/[^0-9:]/g, '');
+            if (!v) return '';
+            if (/^\d{1,2}$/.test(v)) {
+                let h = Math.min(23, Math.max(0, parseInt(v, 10)));
+                return String(h).padStart(2, '0') + ':00';
+            }
+            if (/^\d{3,4}$/.test(v)) {
+                let padded = v.padStart(4, '0');
+                let h = Math.min(23, Math.max(0, parseInt(padded.slice(0, 2), 10)));
+                let m = Math.min(59, Math.max(0, parseInt(padded.slice(2, 4), 10)));
+                return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+            }
+            let parts = v.split(':');
+            let h = Math.min(23, Math.max(0, parseInt(parts[0] || '0', 10)));
+            let m = Math.min(59, Math.max(0, parseInt(parts[1] || '0', 10)));
+            if (isNaN(h) || isNaN(m)) return '';
+            return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+        }
+
+        function setSchCellValue(r, c, val) {
+            const day = DAYS_ORDER[r];
+            const colKey = SCH_COLS[c];
+            if (!day || !colKey) return;
+            const norm = val ? normalizeManualTime(val) : '';
+            const txt = document.getElementById(`sch-${colKey}-${day.key}`);
+            const nat = document.getElementById(`sch-nat-${colKey}-${day.key}`);
+            if (txt) txt.value = norm;
+            if (nat) nat.value = norm || '00:00';
+        }
+
+        function getSchCellValue(r, c) {
+            const day = DAYS_ORDER[r];
+            const colKey = SCH_COLS[c];
+            if (!day || !colKey) return '';
+            const txt = document.getElementById(`sch-${colKey}-${day.key}`);
+            return txt ? normalizeManualTime(txt.value) : '';
+        }
+
+        function updateScheduleSelectionUI() {
+            document.querySelectorAll('.sch-cell-box').forEach(box => {
+                const key = box.getAttribute('data-rc');
+                box.classList.toggle('selected', schSelectedCells.has(key));
+                box.classList.toggle('copied-source', schCopiedKey === key);
+            });
+            const status = document.getElementById('scheduleStatusInfo');
+            if (status) {
+                const count = schSelectedCells.size;
+                const activeDay = DAYS_ORDER[schAnchor.r]?.name || '';
+                const activeCol = SCH_COL_LABELS[schAnchor.c] || '';
+                const clipTxt = schClipboardValue !== null ? ` | Copiado: ${schClipboardValue || 'vacío'}` : '';
+                status.innerText = `Activa: ${activeDay} - ${activeCol} (${count} sel.)${clipTxt}`;
+            }
+        }
+
+        function selectScheduleRange(r1, c1, r2, c2, keepExisting = false) {
+            if (!keepExisting) schSelectedCells.clear();
+            const minR = Math.min(r1, r2), maxR = Math.max(r1, r2);
+            const minC = Math.min(c1, c2), maxC = Math.max(c1, c2);
+            for (let r = minR; r <= maxR; r++) {
+                for (let c = minC; c <= maxC; c++) {
+                    schSelectedCells.add(`${r},${c}`);
+                }
+            }
+            updateScheduleSelectionUI();
+        }
+
+        function selectScheduleCol(c) {
+            schAnchor = { r: 0, c: c };
+            schFocus = { r: DAYS_ORDER.length - 1, c: c };
+            selectScheduleRange(0, c, DAYS_ORDER.length - 1, c, false);
+        }
+
+        function selectScheduleRow(r) {
+            schAnchor = { r: r, c: 0 };
+            schFocus = { r: r, c: SCH_COLS.length - 1 };
+            selectScheduleRange(r, 0, r, SCH_COLS.length - 1, false);
+        }
+
+        function copySelectedScheduleCells() {
+            const val = getSchCellValue(schAnchor.r, schAnchor.c);
+            schClipboardValue = val;
+            schCopiedKey = `${schAnchor.r},${schAnchor.c}`;
+            if (navigator.clipboard && window.isSecureContext && val) {
+                navigator.clipboard.writeText(val).catch(() => {});
+            }
+            updateScheduleSelectionUI();
+            showToast(`Hora copiada: ${val || 'vacío'}`, 'azul');
+        }
+
+        function pasteValueIntoSelection(val) {
+            const norm = normalizeManualTime(val);
+            if (schSelectedCells.size === 0) {
+                setSchCellValue(schAnchor.r, schAnchor.c, norm);
+            } else {
+                schSelectedCells.forEach(key => {
+                    const [r, c] = key.split(',').map(Number);
+                    setSchCellValue(r, c, norm);
+                });
+            }
+            updateScheduleSelectionUI();
+            showToast(`Pegado en ${Math.max(1, schSelectedCells.size)} celda(s)`, 'verde');
+        }
+
+        function pasteSelectedScheduleCells() {
+            if (schClipboardValue !== null) {
+                pasteValueIntoSelection(schClipboardValue);
+            } else if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.readText().then(txt => {
+                    if (txt) pasteValueIntoSelection(txt);
+                }).catch(() => {
+                    showToast('Primero selecciona y copia una celda', 'naranja');
+                });
+            } else {
+                showToast('Primero selecciona y copia una celda', 'naranja');
+            }
+        }
+
+        function fillScheduleColumnFromActive() {
+            const val = getSchCellValue(schAnchor.r, schAnchor.c);
+            schClipboardValue = val;
+            schCopiedKey = `${schAnchor.r},${schAnchor.c}`;
+            for (let r = 0; r < DAYS_ORDER.length; r++) {
+                setSchCellValue(r, schAnchor.c, val);
+            }
+            selectScheduleCol(schAnchor.c);
+            showToast(`Columna ${SCH_COL_LABELS[schAnchor.c]} actualizada`, 'verde');
+        }
+
+        function fillScheduleRowFromActive() {
+            const val = getSchCellValue(schAnchor.r, schAnchor.c);
+            schClipboardValue = val;
+            schCopiedKey = `${schAnchor.r},${schAnchor.c}`;
+            for (let c = 0; c < SCH_COLS.length; c++) {
+                setSchCellValue(schAnchor.r, c, val);
+            }
+            selectScheduleRow(schAnchor.r);
+            showToast(`Fila ${DAYS_ORDER[schAnchor.r].name} actualizada`, 'verde');
+        }
+
+        function openScheduleModal() {
+            const tbody = document.getElementById('scheduleTableBody');
+            tbody.innerHTML = '';
+            const todayIndex = new Date().getDay();
+            const todayObj = DAYS_ORDER.find(d => d.key === todayIndex);
+            document.getElementById('scheduleTodayHint').innerText = `Día actual en curso: ${todayObj ? todayObj.name : ''} (sincronizado automáticamente)`;
+
+            DAYS_ORDER.forEach((day, rIdx) => {
+                const dayData = weeklySchedule[day.key] || { entry: "08:00", lunch: "13:00", eod: "18:00" };
+                const tr = document.createElement('tr');
+                if (day.key === todayIndex) {
+                    tr.className = 'today-row';
+                }
+
+                const tdDay = document.createElement('td');
+                tdDay.textContent = `${day.name}${day.key === todayIndex ? ' (Hoy)' : ''}`;
+                tdDay.title = `Clic para seleccionar toda la fila de ${day.name}`;
+                tdDay.onclick = () => selectScheduleRow(rIdx);
+                tr.appendChild(tdDay);
+
+                SCH_COLS.forEach((colKey, cIdx) => {
+                    const td = document.createElement('td');
+                    const val = dayData[colKey] || '';
+                    td.innerHTML = `
+                        <div class="sch-cell-box" data-rc="${rIdx},${cIdx}">
+                            <input type="text" id="sch-${colKey}-${day.key}" class="schedule-time-text" value="${val}" placeholder="HH:MM" maxlength="5" autocomplete="off">
+                            <div class="sch-picker-wrap" title="Seleccionar hora en reloj">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 15"></polyline></svg>
+                                <input type="time" id="sch-nat-${colKey}-${day.key}" class="sch-picker-native" value="${val || '00:00'}">
+                            </div>
+                        </div>
+                    `;
+                    const box = td.querySelector('.sch-cell-box');
+                    const txtInput = td.querySelector('.schedule-time-text');
+                    const natInput = td.querySelector('.sch-picker-native');
+
+                    box.addEventListener('mousedown', (e) => {
+                        if (e.target === natInput) return;
+                        schIsDragging = true;
+                        if (e.shiftKey) {
+                            schFocus = { r: rIdx, c: cIdx };
+                            selectScheduleRange(schAnchor.r, schAnchor.c, rIdx, cIdx, false);
+                        } else if (e.ctrlKey || e.metaKey) {
+                            schAnchor = { r: rIdx, c: cIdx };
+                            schFocus = { r: rIdx, c: cIdx };
+                            const k = `${rIdx},${cIdx}`;
+                            if (schSelectedCells.has(k) && schSelectedCells.size > 1) schSelectedCells.delete(k);
+                            else schSelectedCells.add(k);
+                            updateScheduleSelectionUI();
+                        } else {
+                            schAnchor = { r: rIdx, c: cIdx };
+                            schFocus = { r: rIdx, c: cIdx };
+                            selectScheduleRange(rIdx, cIdx, rIdx, cIdx, false);
+                        }
+                    });
+
+                    box.addEventListener('mouseenter', () => {
+                        if (schIsDragging) {
+                            schFocus = { r: rIdx, c: cIdx };
+                            selectScheduleRange(schAnchor.r, schAnchor.c, rIdx, cIdx, false);
+                        }
+                    });
+
+                    txtInput.addEventListener('focus', () => {
+                        if (!schIsDragging && schSelectedCells.size <= 1) {
+                            schAnchor = { r: rIdx, c: cIdx };
+                            schFocus = { r: rIdx, c: cIdx };
+                            selectScheduleRange(rIdx, cIdx, rIdx, cIdx, false);
+                        }
+                    });
+
+                    txtInput.addEventListener('blur', () => {
+                        const formatted = normalizeManualTime(txtInput.value);
+                        txtInput.value = formatted;
+                        natInput.value = formatted || '00:00';
+                    });
+
+                    txtInput.addEventListener('paste', (e) => {
+                        const pasted = (e.clipboardData || window.clipboardData).getData('text');
+                        if (pasted) {
+                            e.preventDefault();
+                            pasteValueIntoSelection(pasted);
+                        }
+                    });
+
+                    natInput.addEventListener('input', () => {
+                        txtInput.value = natInput.value;
+                        schAnchor = { r: rIdx, c: cIdx };
+                        if (schSelectedCells.size > 1 && schSelectedCells.has(`${rIdx},${cIdx}`)) {
+                            schSelectedCells.forEach(key => {
+                                const [rr, cc] = key.split(',').map(Number);
+                                setSchCellValue(rr, cc, natInput.value);
+                            });
+                        }
+                    });
+
+                    natInput.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        if (typeof natInput.showPicker === 'function') {
+                            try { natInput.showPicker(); } catch (err) {}
+                        }
+                    });
+
+                    tr.appendChild(td);
+                });
+
+                tbody.appendChild(tr);
+            });
+
+            const todayRowPos = DAYS_ORDER.findIndex(d => d.key === todayIndex);
+            const startR = todayRowPos >= 0 ? todayRowPos : 0;
+            schAnchor = { r: startR, c: 0 };
+            schFocus = { r: startR, c: 0 };
+            selectScheduleRange(startR, 0, startR, 0, false);
+
+            document.getElementById('scheduleModal').classList.add('active');
+        }
+
+        document.addEventListener('mouseup', () => {
+            schIsDragging = false;
+        });
+
+        document.addEventListener('keydown', (e) => {
+            const modal = document.getElementById('scheduleModal');
+            if (!modal || !modal.classList.contains('active')) return;
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'c') {
+                const selText = window.getSelection ? window.getSelection().toString() : '';
+                if (!selText || schSelectedCells.size > 1) {
+                    e.preventDefault();
+                    copySelectedScheduleCells();
+                }
+            } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'v') {
+                if (schSelectedCells.size > 1 || document.activeElement.tagName !== 'INPUT') {
+                    e.preventDefault();
+                    pasteSelectedScheduleCells();
+                }
+            } else if (e.key === 'Delete' && schSelectedCells.size > 1) {
+                e.preventDefault();
+                schSelectedCells.forEach(key => {
+                    const [r, c] = key.split(',').map(Number);
+                    setSchCellValue(r, c, '');
+                });
+                showToast('Celdas seleccionadas limpiadas', 'naranja');
+            }
+        });
+
+        function closeScheduleModal() {
+            document.getElementById('scheduleModal').classList.remove('active');
+        }
+
+        function saveWeeklySchedule() {
+            DAYS_ORDER.forEach((day, rIdx) => {
+                weeklySchedule[day.key] = {
+                    entry: getSchCellValue(rIdx, 0),
+                    lunch: getSchCellValue(rIdx, 1),
+                    eod: getSchCellValue(rIdx, 2)
+                };
+            });
+            localStorage.setItem('c-weekly-schedule', JSON.stringify(weeklySchedule));
+            actualizarTodosLosContadores();
+            closeScheduleModal();
+            showToast('Horarios semanales guardados', 'verde');
+        }
 
         // === LÓGICA DASHBOARD Y SCROLL MOUSE ===
         let currentCountdownIndex = 1;
@@ -1500,39 +1885,80 @@
             document.getElementById(`countdownContainer${currentCountdownIndex}`).classList.add('active');
         }
 
-        function updateCountdownTarget(id) {
-            if(id === 1) localStorage.setItem('c-entry', document.getElementById('entryTime').value);
-            else if(id === 2) localStorage.setItem('c-lunch', document.getElementById('lunchTime').value);
-            else localStorage.setItem('c-eod', document.getElementById('eodTime').value);
-            actualizarTodosLosContadores();
+        function calcularRestanteSincronizado(type, now) {
+            for (let offset = 0; offset <= 7; offset++) {
+                const checkDate = new Date(now.getTime());
+                checkDate.setDate(now.getDate() + offset);
+                const dayIdx = checkDate.getDay();
+                const daySched = weeklySchedule[dayIdx];
+                if (daySched && daySched[type] && daySched[type] !== "00:00") {
+                    const [hours, minutes] = daySched[type].split(':');
+                    const target = new Date(checkDate.getTime());
+                    target.setHours(parseInt(hours, 10), parseInt(minutes, 10), 0, 0);
+                    if (target > now) {
+                        const diff = target - now;
+                        const h = Math.floor(diff / 3600000);
+                        const m = Math.floor((diff % 3600000) / 60000);
+                        const s = Math.floor((diff % 60000) / 1000);
+                        return `${h.toString().padStart(2,'0')}:${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+                    }
+                }
+            }
+            return null;
         }
 
         function actualizarTodosLosContadores() {
             const now = new Date();
-            const valEntry = document.getElementById('entryTime').value;
-            if (!valEntry || valEntry === "00:00") { entryDisplay.innerText = "00:00:00"; entryDisplay.style.color = "var(--text-dim)"; } 
-            else { entryDisplay.innerText = calcularDiferenciaTiempo(valEntry, now); entryDisplay.style.color = "var(--accent)"; }
+            const todayIdx = now.getDay();
+            const todaySched = weeklySchedule[todayIdx] || { entry: "", lunch: "", eod: "" };
 
-            const valLunch = document.getElementById('lunchTime').value;
-            if (!valLunch || valLunch === "00:00") { lunchDisplay.innerText = "00:00:00"; lunchDisplay.style.color = "var(--text-dim)"; } 
-            else { lunchDisplay.innerText = calcularDiferenciaTiempo(valLunch, now); lunchDisplay.style.color = "var(--warning)"; }
+            const entryDisp = document.getElementById('entryDisplay');
+            if (!todaySched.entry || todaySched.entry === "00:00") {
+                entryDisp.innerText = "00:00:00";
+                entryDisp.style.color = "var(--text-dim)";
+            } else {
+                const diffStr = calcularRestanteSincronizado('entry', now);
+                if (diffStr) {
+                    entryDisp.innerText = diffStr;
+                    entryDisp.style.color = "var(--accent)";
+                } else {
+                    entryDisp.innerText = "00:00:00";
+                    entryDisp.style.color = "var(--text-dim)";
+                }
+            }
 
-            const valEod = document.getElementById('eodTime').value;
-            if (!valEod || valEod === "00:00") { eodDisplay.innerText = "00:00:00"; eodDisplay.style.color = "var(--text-dim)"; } 
-            else { eodDisplay.innerText = calcularDiferenciaTiempo(valEod, now); eodDisplay.style.color = "var(--success)"; }
+            const lunchDisp = document.getElementById('lunchDisplay');
+            if (!todaySched.lunch || todaySched.lunch === "00:00") {
+                lunchDisp.innerText = "00:00:00";
+                lunchDisp.style.color = "var(--text-dim)";
+            } else {
+                const diffStr = calcularRestanteSincronizado('lunch', now);
+                if (diffStr) {
+                    lunchDisp.innerText = diffStr;
+                    lunchDisp.style.color = "var(--warning)";
+                } else {
+                    lunchDisp.innerText = "00:00:00";
+                    lunchDisp.style.color = "var(--text-dim)";
+                }
+            }
+
+            const eodDisp = document.getElementById('eodDisplay');
+            if (!todaySched.eod || todaySched.eod === "00:00") {
+                eodDisp.innerText = "00:00:00";
+                eodDisp.style.color = "var(--text-dim)";
+            } else {
+                const diffStr = calcularRestanteSincronizado('eod', now);
+                if (diffStr) {
+                    eodDisp.innerText = diffStr;
+                    eodDisp.style.color = "var(--success)";
+                } else {
+                    eodDisp.innerText = "00:00:00";
+                    eodDisp.style.color = "var(--text-dim)";
+                }
+            }
         }
 
-        function calcularDiferenciaTiempo(timeVal, now) {
-            const [hours, minutes] = timeVal.split(':');
-            let target = new Date();
-            target.setHours(parseInt(hours), parseInt(minutes), 0, 0);
-            if (target < now) target.setDate(target.getDate() + 1);
-            let diff = target - now;
-            const h = Math.floor(diff / 3600000), m = Math.floor((diff % 3600000) / 60000), s = Math.floor((diff % 60000) / 1000);
-            return `${h.toString().padStart(2,'0')}:${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
-        }
-
-        /* === NUEVA LÓGICA DE MULTI-TIMERS === */
+        /* === LÓGICA DE TEMPORIZADOR GENERAL === */
         const alertSound = new Audio('https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3');
         
         let genTimerInterval;
@@ -1570,62 +1996,6 @@
         }
 
         let chatCount = 3;
-        let chatTimers = { 1: null, 2: null, 3: null };
-
-        function toggleChatTimer(chatId) {
-            const btn = document.getElementById(`btn-chat${chatId}`);
-            
-            if (chatTimers[chatId] && chatTimers[chatId].interval) {
-                clearInterval(chatTimers[chatId].interval);
-                btn.classList.remove('active');
-                btn.innerText = "5m";
-                btn.setAttribute('data-time-preview', "05:00");
-                chatTimers[chatId].interval = null;
-                chatTimers[chatId].timeLeft = 300; 
-            } else {
-                let timeLeft = 300; 
-                
-                if(chatTimers[chatId] && chatTimers[chatId].timeLeft) {
-                    timeLeft = chatTimers[chatId].timeLeft;
-                }
-                
-                btn.classList.add('active');
-                
-                const endTime = Date.now() + (timeLeft * 1000);
-                
-                if(!chatTimers[chatId]) chatTimers[chatId] = {};
-                chatTimers[chatId].endTime = endTime;
-                
-                updateBtnView(btn, timeLeft);
-                
-                chatTimers[chatId].interval = setInterval(() => {
-                    const currentLeft = Math.round((endTime - Date.now()) / 1000);
-                    
-                    if (currentLeft < 0) {
-                        clearInterval(chatTimers[chatId].interval);
-                        btn.classList.remove('active');
-                        btn.innerText = "5m";
-                        btn.setAttribute('data-time-preview', "00:00");
-                        chatTimers[chatId].timeLeft = 300;
-                        alertSound.play();
-                        alert(`¡Retomar Chat ${chatId}!`);
-                        return;
-                    }
-                    
-                    updateBtnView(btn, currentLeft);
-                    chatTimers[chatId].timeLeft = currentLeft;
-                    
-                }, 1000);
-            }
-        }
-        
-        function updateBtnView(btn, currentLeft) {
-            const mm = Math.floor(currentLeft / 60);
-            const ss = currentLeft % 60;
-            const formatted = `${mm.toString().padStart(2,'0')}:${ss.toString().padStart(2,'0')}`;
-            btn.setAttribute('data-time-preview', formatted);
-            btn.innerText = `${mm}:${ss.toString().padStart(2,'0')}`;
-        }
         
         function addNewChat() {
             chatCount++;
@@ -1644,16 +2014,7 @@
             tabBtn.innerText = `Chat ${newId}`;
             tabBtn.onclick = () => showChat(newId);
             
-            const timerBtn = document.createElement('button');
-            timerBtn.id = `btn-chat${newId}`;
-            timerBtn.className = 'chat-timer-btn';
-            timerBtn.setAttribute('data-time-preview', '05:00');
-            timerBtn.innerText = '5m';
-            timerBtn.onclick = () => toggleChatTimer(newId);
-            
             tabWrapper.appendChild(tabBtn);
-            tabWrapper.appendChild(timerBtn);
-            
             tabsContainer.insertBefore(tabWrapper, addBtn);
             
             const contentContainer = document.getElementById('chatsContainer');
@@ -1694,7 +2055,6 @@
             `;
             
             contentContainer.appendChild(contentDiv);
-            chatTimers[newId] = null;
             
             showChat(newId);
             showToast(`Chat ${newId} agregado`, 'azul');
@@ -1791,15 +2151,6 @@
             if (vendedorEl) vendedorEl.value = "";
             
             docEl.focus();
-            
-            if(chatTimers[chatIndex] && chatTimers[chatIndex].interval) {
-                clearInterval(chatTimers[chatIndex].interval);
-                const btn = document.getElementById(`btn-chat${chatIndex}`);
-                btn.classList.remove('active');
-                btn.innerText = "5m";
-                btn.setAttribute('data-time-preview', "05:00");
-                chatTimers[chatIndex] = null;
-            }
         }
 
         function renderH() { 
@@ -2178,19 +2529,331 @@
             reader.readAsText(file);
         }
 
-        // === LÓGICA NOTAS ===
+        // === LÓGICA NOTAS (CON PERSISTENCIA LOCALSTORAGE) ===
         function copyNote(type) { const text = document.getElementById('note-' + type); if (!text.value) return; text.select(); document.execCommand('copy'); showToast('¡Nota copiada!', 'verde'); }
         function requestClearNote(type) { 
             showConfirmModal('¿Estás seguro de borrar este bloque de notas?', () => {
-                document.getElementById('note-' + type).value = ''; 
+                const el = document.getElementById('note-' + type);
+                el.value = ''; 
+                localStorage.setItem('c-note-' + type, '');
             });
         }
 
         // === LÓGICA SOPORTE ===
         function showVal(num) { document.querySelectorAll('.val-content').forEach(el => el.classList.remove('active')); document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active')); document.getElementById('v' + num).classList.add('active'); document.getElementById('t' + num).classList.add('active'); }
 
-        // === LÓGICA TIPIFICADOR ===
-        function copyTip(text) { navigator.clipboard.writeText(text).then(() => { showToast('Tipificación copiada', 'azul'); const btn = event.currentTarget; const originalBorder = btn.style.borderColor; btn.style.borderColor = 'var(--success)'; setTimeout(() => { btn.style.borderColor = originalBorder; }, 1000); }); }
+        // === LÓGICA TIPIFICADOR RÁPIDO (SISTEMA DINÁMICO AGRUPADO CON CONTENIDO OCULTO) ===
+        const DEFAULT_TIP_TEMPLATES = [
+            { id: 'tip_def_1', group: 'Consultas', title: 'Consulta abono', content: 'Vendedor/a consulta por sus abonos. Se brinda información detallada según sistema.' },
+            { id: 'tip_def_2', group: 'Consultas', title: 'Consulta transacciones', content: 'Vendedor/a consulta por sus transacciones. Se valida estado en plataforma.' },
+            { id: 'tip_def_3', group: 'Consultas', title: 'Consulta estado de ticket', content: 'Vendedor/a consulta por su ticket. Se brinda estado actual del requerimiento.' },
+            { id: 'tip_def_4', group: 'Consultas', title: 'Consulta comisiones', content: 'Vendedor/a consulta por comisiones. Se procede a explicar el desglose de tasas vigentes.' },
+            { id: 'tip_def_5', group: 'Solicitudes', title: 'Solicitar cambiar correo', content: 'Vendedor/a solicita cambiar correo electrónico.' },
+            { id: 'tip_def_6', group: 'Solicitudes', title: 'Solicita cambiar cta de banco', content: 'Vendedor/a solicita cambiar cuenta de banco.' },
+            { id: 'tip_def_7', group: 'Solicitudes', title: 'Solicita comprar contómetros', content: 'Vendedor/a solicita contómetros. Se envía link de pago.' },
+            { id: 'tip_def_8', group: 'Solicitudes', title: 'Solicita contómetros gratuitos', content: 'Vendedor/a solicita contómetros. Se genera solicitud de contómetros gratuitos.' },
+            { id: 'tip_def_9', group: 'Solicitudes', title: 'Solicita comprobante', content: 'Vendedor/a solicita comprobante. Se envía comprobante.' },
+            { id: 'tip_def_10', group: 'Reclamos / Incidencias', title: 'Reclamo por abono no realizado', content: 'Vendedor/a reclama por no haber recibido su abono. Se ingresa reclamo por medio de ticket.' },
+            { id: 'tip_def_11', group: 'Reclamos / Incidencias', title: 'Incidente con visita', content: 'Vendedor/a solicita visita técnica. Se genera reporte por falla de terminal.' },
+            { id: 'tip_def_12', group: 'Reclamos / Incidencias', title: 'Corta llamada', content: 'Vendedor/a corta llamada de forma imprevista. Se finaliza gestión.' },
+            { id: 'tip_def_13', group: 'Reclamos / Incidencias', title: 'Liberación de llamada', content: 'Se libera llamada de vendedor/a por no responder al contacto (Llamada silenciosa).' }
+        ];
+
+        function loadTipTemplates() {
+            const raw = localStorage.getItem('c-tip-tpl');
+            if (raw !== null) {
+                try {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) return parsed;
+                } catch (e) {}
+            }
+            localStorage.setItem('c-tip-tpl', JSON.stringify(DEFAULT_TIP_TEMPLATES));
+            return JSON.parse(JSON.stringify(DEFAULT_TIP_TEMPLATES));
+        }
+
+        let tipTemplates = loadTipTemplates();
+
+        function getTipCategoryClass(groupName, titleName) {
+            const g = (groupName || '').toLowerCase();
+            const t = (titleName || '').toLowerCase();
+            if (g.includes('solicitud')) return 'cat-solicitud';
+            if (g.includes('reclamo') && !g.includes('incidencia')) return 'cat-reclamo';
+            if (g.includes('incidencia')) {
+                if (t.includes('reclamo')) return 'cat-reclamo';
+                return 'cat-incidencia';
+            }
+            return 'cat-consulta';
+        }
+
+        function copyTip(text, btnEl) {
+            const finishCopy = () => {
+                showToast('Tipificación copiada', 'azul');
+                if (btnEl) {
+                    const originalBorder = btnEl.style.borderColor;
+                    btnEl.style.borderColor = 'var(--success)';
+                    setTimeout(() => { btnEl.style.borderColor = originalBorder; }, 1000);
+                }
+            };
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(finishCopy);
+            } else {
+                const el = document.createElement('textarea');
+                el.value = text;
+                document.body.appendChild(el);
+                el.select();
+                document.execCommand('copy');
+                document.body.removeChild(el);
+                finishCopy();
+            }
+        }
+
+        function renderTipTemplates(listToRender = tipTemplates) {
+            const container = document.getElementById('tipTemplateList');
+            if (!container) return;
+            container.innerHTML = '';
+
+            if (listToRender.length === 0) {
+                container.innerHTML = '<div style="text-align:center; padding:12px; color:var(--text-dim); font-size:1rem;">No hay tipificaciones que coincidan con la búsqueda.</div>';
+                return;
+            }
+
+            const groupsMap = new Map();
+            listToRender.forEach(item => {
+                const grp = (item.group || 'General').trim() || 'General';
+                if (!groupsMap.has(grp)) groupsMap.set(grp, []);
+                groupsMap.get(grp).push(item);
+            });
+
+            groupsMap.forEach((items, groupName) => {
+                const catHeader = document.createElement('div');
+                catHeader.className = 'category-title';
+                catHeader.textContent = groupName;
+                container.appendChild(catHeader);
+
+                const grid = document.createElement('div');
+                grid.className = 'grid-buttons';
+
+                items.forEach(item => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'btn-tip ' + getTipCategoryClass(groupName, item.title);
+
+                    const bTitle = document.createElement('b');
+                    bTitle.textContent = item.title;
+
+                    const badge = document.createElement('span');
+                    badge.className = 'tip-copy-badge';
+                    badge.textContent = 'COPIAR';
+
+                    btn.appendChild(bTitle);
+                    btn.appendChild(badge);
+
+                    btn.addEventListener('click', () => copyTip(item.content, btn));
+                    btn.addEventListener('contextmenu', (e) => {
+                        e.preventDefault();
+                        openTipModal(item.id);
+                    });
+
+                    grid.appendChild(btn);
+                });
+
+                container.appendChild(grid);
+            });
+        }
+
+        function filterTipTemplates() {
+            const inputEl = document.getElementById('tipSearchInput');
+            const clearBtn = document.getElementById('btnTipSearchClear');
+            if (!inputEl) return;
+            const query = inputEl.value.toLowerCase().trim();
+
+            if (clearBtn) {
+                clearBtn.style.display = inputEl.value.length > 0 ? 'block' : 'none';
+            }
+
+            if (!query) {
+                renderTipTemplates(tipTemplates);
+                return;
+            }
+
+            const searchWords = query.split(/\s+/);
+            const filtered = tipTemplates.filter(t => {
+                const haystack = `${t.group || ''} ${t.title || ''} ${t.content || ''}`.toLowerCase();
+                return searchWords.every(w => haystack.includes(w));
+            });
+
+            renderTipTemplates(filtered);
+        }
+
+        function clearTipSearch() {
+            const inputEl = document.getElementById('tipSearchInput');
+            if (!inputEl) return;
+            inputEl.value = '';
+            filterTipTemplates();
+            inputEl.focus();
+        }
+
+        function updateTipGroupDatalist() {
+            const dl = document.getElementById('tipGroupSuggestions');
+            if (!dl) return;
+            const uniqueGroups = [...new Set(tipTemplates.map(t => (t.group || '').trim()).filter(Boolean))];
+            if (uniqueGroups.length === 0) {
+                uniqueGroups.push('Consultas', 'Solicitudes', 'Reclamos / Incidencias');
+            }
+            dl.innerHTML = uniqueGroups.map(g => `<option value="${g.replace(/"/g, '&quot;')}">`).join('');
+        }
+
+        function openTipModal(id = null) {
+            updateTipGroupDatalist();
+            const modal = document.getElementById('tipModal');
+            const header = document.getElementById('tipModalHeaderTitle');
+            const idInput = document.getElementById('tipModalId');
+            const grpInput = document.getElementById('tipModalGroup');
+            const titleInput = document.getElementById('tipModalTitleInput');
+            const contentInput = document.getElementById('tipModalContentInput');
+            const delBtn = document.getElementById('btnModalDeleteTip');
+
+            if (id) {
+                const tpl = tipTemplates.find(t => t.id === id);
+                if (!tpl) return;
+                header.innerText = 'EDITAR TIPIFICACIÓN';
+                idInput.value = tpl.id;
+                grpInput.value = tpl.group || '';
+                titleInput.value = tpl.title || '';
+                contentInput.value = tpl.content || '';
+                delBtn.style.display = 'inline-block';
+            } else {
+                header.innerText = 'NUEVA TIPIFICACIÓN';
+                idInput.value = '';
+                grpInput.value = '';
+                titleInput.value = '';
+                contentInput.value = '';
+                delBtn.style.display = 'none';
+            }
+
+            modal.classList.add('active');
+        }
+
+        function closeTipModal() {
+            document.getElementById('tipModal').classList.remove('active');
+        }
+
+        function saveTipTemplate() {
+            const id = document.getElementById('tipModalId').value;
+            const group = document.getElementById('tipModalGroup').value.trim() || 'General';
+            const title = document.getElementById('tipModalTitleInput').value.trim();
+            const content = document.getElementById('tipModalContentInput').value.trim();
+
+            if (!title || !content) {
+                showToast('Completa el título y el contenido oculto', 'rojo');
+                return;
+            }
+
+            if (id) {
+                const idx = tipTemplates.findIndex(t => t.id === id);
+                if (idx !== -1) {
+                    tipTemplates[idx].group = group;
+                    tipTemplates[idx].title = title;
+                    tipTemplates[idx].content = content;
+                }
+            } else {
+                tipTemplates.push({
+                    id: 'tip_' + Date.now() + '_' + Math.random().toString(36).substring(2, 8),
+                    group: group,
+                    title: title,
+                    content: content
+                });
+            }
+
+            localStorage.setItem('c-tip-tpl', JSON.stringify(tipTemplates));
+            filterTipTemplates();
+            closeTipModal();
+            showToast('Tipificación guardada', 'verde');
+        }
+
+        function requestDeleteCurrentTip() {
+            const id = document.getElementById('tipModalId').value;
+            if (!id) return;
+
+            showConfirmModal('¿Estás seguro de eliminar esta tipificación permanentemente?', () => {
+                tipTemplates = tipTemplates.filter(t => t.id !== id);
+                localStorage.setItem('c-tip-tpl', JSON.stringify(tipTemplates));
+                filterTipTemplates();
+                closeTipModal();
+                showToast('Tipificación eliminada', 'verde');
+            });
+        }
+
+        function requestDeleteAllTipTemplates() {
+            if (tipTemplates.length === 0) {
+                showToast('No hay tipificaciones para borrar', 'naranja');
+                return;
+            }
+            showConfirmModal('ADVERTENCIA: ¿Estás seguro de borrar TODAS las tipificaciones de la Sección 5? Esta acción no se puede deshacer.', () => {
+                tipTemplates = [];
+                localStorage.setItem('c-tip-tpl', JSON.stringify(tipTemplates));
+                filterTipTemplates();
+                showToast('Todas las tipificaciones fueron eliminadas', 'verde');
+            });
+        }
+
+        function exportTipTemplates() {
+            if (tipTemplates.length === 0) {
+                showToast('No hay tipificaciones para exportar', 'naranja');
+                return;
+            }
+            const jsonStr = JSON.stringify(tipTemplates, null, 2);
+            const blob = new Blob([jsonStr], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `tipificaciones_${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Tipificaciones exportadas', 'verde');
+        }
+
+        function importTipTemplates(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    if (Array.isArray(imported)) {
+                        const currentIds = new Set(tipTemplates.map(t => t.id));
+                        let added = 0;
+                        imported.forEach(item => {
+                            if (item && item.title && (item.content !== undefined || (Array.isArray(item.variants) && item.variants[0]))) {
+                                const normalized = {
+                                    id: item.id || ('tip_' + Date.now() + '_' + Math.random().toString(36).substring(2, 8)),
+                                    group: (item.group || 'General').trim(),
+                                    title: String(item.title).trim(),
+                                    content: item.content !== undefined ? String(item.content) : String(item.variants[0])
+                                };
+                                if (!currentIds.has(normalized.id)) {
+                                    tipTemplates.push(normalized);
+                                    currentIds.add(normalized.id);
+                                    added++;
+                                }
+                            }
+                        });
+                        localStorage.setItem('c-tip-tpl', JSON.stringify(tipTemplates));
+                        document.getElementById('tipSearchInput').value = '';
+                        document.getElementById('btnTipSearchClear').style.display = 'none';
+                        filterTipTemplates();
+                        showToast(`${added} tipificaciones importadas`, 'verde');
+                    } else {
+                        alert('Formato de JSON inválido.');
+                    }
+                } catch (err) {
+                    alert('Error al leer el archivo JSON.');
+                }
+                event.target.value = '';
+            };
+            reader.readAsText(file);
+        }
 
         // === LÓGICA CALCULADORA ===
         function toggleOtro() { const sel = document.getElementById('comisionSel').value; const otroDiv = document.getElementById('otroGrupo'); if (sel === 'otro') { otroDiv.classList.remove('hidden'); document.getElementById('otroValor').focus(); } else { otroDiv.classList.add('hidden'); } calcular(); }
@@ -2214,19 +2877,16 @@
 
         // === LÓGICA PLANTILLAS ===
         const PLANTILLAS = {
-            cbancaria: { titulo: 'Cuenta Bancaria', tipo: 'simple', campos: [{ id: 'cb_nombre', label: 'NOMBRE', basico: 'b_nombre' }, { id: 'cb_ruc', label: 'RUC', basico: 'b_ruc' }, { id: 'cb_id', label: 'ID', basico: 'b_id' }, { id: 'cb_telefono', label: 'N Celular de contacto', basico: 'b_telefono' }, { id: 'cb_comercio', label: 'Nombre del vendedor/a' }, { id: 'cb_banco', label: 'Nombre del banco' }, { id: 'cb_ncuenta', label: 'Numero de cuenta bancaria' }, { id: 'cb_cci', label: 'Numero de CCI' }, { id: 'cb_tcuenta', label: 'Tipo de cuenta bancaria' }, { id: 'cb_moneda', label: 'Tipo de moneda' }, { id: 'cb_titular', label: 'Nombre de la titularidad' }] },
+            cbancaria: { titulo: 'Cuenta Bancaria', tipo: 'simple', campos: [{ id: 'cb_nombre', label: 'NOMBRE', basico: 'b_nombre' }, { id: 'cb_ruc', label: 'RUC', basico: 'b_ruc' }, { id: 'cb_id', label: 'ID', basico: 'b_id' }, { id: 'cb_telefono', label: 'N Celular de contacto', basico: 'b_telefono' }, { id: 'cb_comercio', label: 'Nombre del comercio' }, { id: 'cb_banco', label: 'Nombre del banco' }, { id: 'cb_ncuenta', label: 'Numero de cuenta bancaria' }, { id: 'cb_cci', label: 'Numero de CCI' }, { id: 'cb_tcuenta', label: 'Tipo de cuenta bancaria' }, { id: 'cb_moneda', label: 'Tipo de moneda' }, { id: 'cb_titular', label: 'Nombre de la titularidad' }] },
             redpos: { titulo: 'RedPOS', tipo: 'redpos', preguntas: [{ id: 'rp_p1', num: '1.', label: 'Descripción del problema principal:', prefijo: 'Vendedor/a indica que ', textarea: true }, { id: 'rp_p2', num: '2.', label: '¿Qué acción o proceso realizaba el vendedor/a cuando ocurrió?', prefijo: 'El vendedor/a estaba realizando ', textarea: true }, { id: 'rp_p3', num: '3.', label: '¿Cuál fue el impacto generado?', prefijo: 'Dado el inconveniente, el vendedor/a ', textarea: true }, { id: 'rp_p4', num: '4.', label: '¿Cuáles fueron los descartes y validaciones realizadas por el asesor?', prefijo: 'Se realizó ', textarea: true }, { id: 'rp_p5_fijo', num: '5.', label: 'Adjuntar evidencias', fijo: 'Si', textarea: false }, { id: 'rp_p6', num: '6.', label: '¿Qué solución espera el vendedor/a?', prefijo: 'La necesidad esencial es que ', textarea: true }, { id: 'rp_p7_fijo', num: '7.', label: '¿Qué información adicional se necesita para la resolución?', fijo: 'N.A', textarea: false }, { id: 'rp_p8_fijo', num: '8.', label: 'Tickets previos relacionados:', fijo: 'N.A', textarea: false }], basicos: [{ id: 'rp_ruc', label: 'RUC', basico: 'b_ruc' }, { id: 'rp_id', label: 'ID', basico: 'b_id' }, { id: 'rp_nombre', label: 'Nombre', basico: 'b_nombre' }, { id: 'rp_correo', label: 'Correo', basico: 'b_correo' }, { id: 'rp_telefono', label: 'Teléfono', basico: 'b_telefono' }, { id: 'rp_terminal', label: 'Terminal', basico: 'b_terminal' }] },
-            contometros: { titulo: 'Compra Contómetros', tipo: 'contometros', campos: [{ id: 'ct_ruc', label: 'RUC', basico: 'b_ruc' }, { id: 'ct_id', label: 'ID', basico: 'b_id' }, { id: 'ct_nombre', label: 'Nombre', basico: 'b_nombre' }, { id: 'ct_correo', label: 'Correo', basico: 'b_correo' }, { id: 'ct_solicita', label: 'VENDEDOR/A SOLICITA CONTOMETROS' }, { id: 'ct_dir', label: 'DIRECCION' }, { id: 'ct_ref', label: 'REFERENCIA' }, { id: 'ct_horario', label: 'HORARIO DE ATENCION' }, { id: 'ct_celular', label: 'CELULAR', basico: 'b_telefono' }, { id: 'ct_encargado', label: 'PERSONA ENCARGADA' }] },
-            gratis_contometros: { titulo: 'Gratis Contómetros', tipo: 'gratis_contometros', campos: [{ id: 'gc_ruc', label: 'RUC', basico: 'b_ruc' }, { id: 'gc_id', label: 'ID', basico: 'b_id' }, { id: 'gc_nombre', label: 'Nombre', basico: 'b_nombre' }, { id: 'gc_correo', label: 'Correo', basico: 'b_correo' }, { id: 'gc_solicita', label: 'VENDEDOR/A SOLICITA CONTOMETROS' }, { id: 'gc_dir', label: 'DIRECCION' }, { id: 'gc_ref', label: 'REFERENCIA' }, { id: 'gc_horario', label: 'HORARIO DE ATENCION' }, { id: 'gc_celular', label: 'CELULAR', basico: 'b_telefono' }, { id: 'gc_encargado', label: 'PERSONA ENCARGADA' }] },
-            correo: { titulo: 'Correo', tipo: 'correo', campos: [{ id: 'co_ruc', label: 'RUC', basico: 'b_ruc' }, { id: 'co_id', label: 'ID', basico: 'b_id' }, { id: 'co_nombre', label: 'Nombre', basico: 'b_nombre' }, { id: 'co_correo', label: 'Correo', basico: 'b_correo' }, { id: 'co_telefono', label: 'Teléfono', basico: 'b_telefono' }, { id: 'co_terminal', label: 'Terminal', basico: 'b_terminal' }, { id: 'co_dice', label: 'Dice' }, { id: 'co_debeDecir', label: 'Debe decir' }] },
-            cabono: { titulo: 'C.Abono', tipo: 'cabono', campos: [{ id: 'ca_motivo', label: 'Motivo' }, { id: 'ca_cambio', label: 'Cambio de' }, { id: 'ca_ruc', label: 'RUC', basico: 'b_ruc' }, { id: 'ca_id', label: 'ID', basico: 'b_id' }, { id: 'ca_nombre', label: 'Nombre', basico: 'b_nombre' }, { id: 'ca_correo', label: 'Correo', basico: 'b_correo' }, { id: 'ca_telefono', label: 'Teléfono', basico: 'b_telefono' }, { id: 'ca_terminal', label: 'Terminal', basico: 'b_terminal' }] }
+            correo: { titulo: 'Correo', tipo: 'correo', campos: [{ id: 'co_ruc', label: 'RUC', basico: 'b_ruc' }, { id: 'co_id', label: 'ID', basico: 'b_id' }, { id: 'co_nombre', label: 'Nombre', basico: 'b_nombre' }, { id: 'co_correo', label: 'Correo', basico: 'b_correo' }, { id: 'co_telefono', label: 'Teléfono', basico: 'b_telefono' }, { id: 'co_terminal', label: 'Terminal', basico: 'b_terminal' }, { id: 'co_dice', label: 'Dice' }, { id: 'co_debeDecir', label: 'Debe decir' }] }
         };
         let plantillaActiva = null;
 
         document.addEventListener('paste', function(e) {
             if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
                 const texto = e.clipboardData.getData('text');
-                if (texto.includes('Razón social') || texto.includes('Número de documento') || texto.includes('Detalle de vendedor/a')) {
+                if (texto.includes('Razón social') || texto.includes('Número de documento') || texto.includes('Detalle de vendedor/a') || texto.includes('Detalle de comercio')) {
                     e.preventDefault();
                     const setValor = (baseId, valor) => {
                         if (!valor) return;
@@ -2254,6 +2914,8 @@
             }
         });
 
+        function autoAjustar(el) { el.style.height = 'auto'; el.style.height = el.scrollHeight + 'px'; }
+
         function irPrincipal() {
             if (plantillaActiva) { document.getElementById('seccionPlantilla').style.display = 'none'; document.getElementById('camposBasicosContainer').style.display = 'flex'; document.querySelectorAll('.btn-plantilla').forEach(b => b.classList.remove('activo')); plantillaActiva = null; }
         }
@@ -2263,14 +2925,14 @@
             allBtns.forEach(b => b.classList.remove('activo')); btn.classList.add('activo');
             const p = PLANTILLAS[clave]; document.getElementById('plantillaTitulo').textContent = p.titulo;
             const contenedor = document.getElementById('camposPlantilla'); contenedor.innerHTML = '';
-            if (p.tipo === 'simple') renderSimple(p, contenedor); else if (p.tipo === 'redpos') renderRedPOS(p, contenedor); else if (p.tipo === 'contometros') renderContometros(p, contenedor); else if (p.tipo === 'gratis_contometros') renderGratisContometros(p, contenedor); else if (p.tipo === 'correo') renderCorreo(p, contenedor); else if (p.tipo === 'cabono') renderCAbono(p, contenedor);
+            if (p.tipo === 'simple') renderSimple(p, contenedor); else if (p.tipo === 'redpos') renderRedPOS(p, contenedor); else if (p.tipo === 'correo') renderCorreo(p, contenedor);
             basicosContainer.style.display = 'none'; seccion.style.display = 'flex'; plantillaActiva = clave;
         }
 
         function mkVertical(c) { const wrap = document.createElement('div'); wrap.className = 'campo-vertical'; const lbl = document.createElement('label'); lbl.textContent = c.label + ':'; lbl.setAttribute('for', c.id); const input = document.createElement('input'); input.type = 'text'; input.id = c.id; input.placeholder = c.label; if (c.basico) { const val = document.getElementById(c.basico)?.value || ''; if (val) input.value = val; } wrap.appendChild(lbl); wrap.appendChild(input); return wrap; }
         function mkInline(c) { const row = document.createElement('div'); row.className = 'campo-row'; const lbl = document.createElement('label'); lbl.textContent = c.label + ':'; lbl.setAttribute('for', c.id); const input = document.createElement('input'); input.type = 'text'; input.id = c.id; input.placeholder = c.label; if (c.basico) { const val = document.getElementById(c.basico)?.value || ''; if (val) input.value = val; } row.appendChild(lbl); row.appendChild(input); return row; }
 
-        function renderSimple(p, contenedor) { const cab = document.createElement('div'); cab.className = 'texto-fijo-bloque'; cab.textContent = 'Estimados, se actualiza cuenta de banco en 1era linea según lo solicitado por el vendedor/a:'; contenedor.appendChild(cab); p.campos.forEach(c => contenedor.appendChild(mkVertical(c))); }
+        function renderSimple(p, contenedor) { const cab = document.createElement('div'); cab.className = 'texto-fijo-bloque'; cab.textContent = 'Estimados, se actualiza cuenta de banco:'; contenedor.appendChild(cab); p.campos.forEach(c => contenedor.appendChild(mkVertical(c))); }
         function renderRedPOS(p, contenedor) {
             p.preguntas.forEach(q => {
                 const bloque = document.createElement('div'); bloque.className = 'campo-pregunta'; const lbl = document.createElement('span'); lbl.className = 'pregunta-label'; lbl.textContent = q.num + ' ' + q.label; bloque.appendChild(lbl);
@@ -2280,50 +2942,27 @@
             });
             const sep = document.createElement('hr'); sep.className = 'plantilla-sep'; contenedor.appendChild(sep); const tit = document.createElement('div'); tit.className = 'plantilla-titulo'; tit.style.marginTop = '2px'; tit.textContent = 'Datos del vendedor/a'; contenedor.appendChild(tit); p.basicos.forEach(c => contenedor.appendChild(mkInline(c)));
         }
-        function renderContometros(p, contenedor) {
-            const cab1 = document.createElement('div'); cab1.className = 'texto-fijo-bloque'; cab1.textContent = 'Estimados, por favor su apoyo con lo siguiente:'; contenedor.appendChild(cab1);
-            const cab2 = document.createElement('div'); cab2.className = 'texto-fijo-bloque'; cab2.textContent = 'Motivo de la derivación: Vendedor/a se comunica para poder solicitar contómetros, se valida que no hay campaña de contómetros gratis, por lo que se genera y envía link de pago.'; contenedor.appendChild(cab2);
-            p.campos.forEach((c, i) => { if (i === 2 || i === 4 || i === 5) { const sep = document.createElement('hr'); sep.className = 'plantilla-sep'; contenedor.appendChild(sep); } contenedor.appendChild(mkVertical(c)); });
-            const sep2 = document.createElement('hr'); sep2.className = 'plantilla-sep'; contenedor.appendChild(sep2); const pie = document.createElement('div'); pie.className = 'texto-fijo-bloque'; pie.textContent = 'Tickets previos: No cuenta con tickets previos.'; contenedor.appendChild(pie);
-        }
-        function renderGratisContometros(p, contenedor) {
-            const cab1 = document.createElement('div'); cab1.className = 'texto-fijo-bloque'; cab1.textContent = 'Estimados, se genera solicitud de contómetros gratuitos:'; contenedor.appendChild(cab1);
-            p.campos.forEach((c, i) => { if (i === 2 || i === 4 || i === 5) { const sep = document.createElement('hr'); sep.className = 'plantilla-sep'; contenedor.appendChild(sep); } contenedor.appendChild(mkVertical(c)); });
-            const sep2 = document.createElement('hr'); sep2.className = 'plantilla-sep'; contenedor.appendChild(sep2); const pie = document.createElement('div'); pie.className = 'texto-fijo-bloque'; pie.textContent = 'Tickets previos: No cuenta con tickets previos.'; contenedor.appendChild(pie);
-        }
         function renderCorreo(p, contenedor) {
-            const cab = document.createElement('div'); cab.className = 'texto-fijo-bloque'; cab.textContent = 'Estimados, vendedor/a solicita cambio de correo y se atiende en 1era linea.'; contenedor.appendChild(cab);
+            const cab = document.createElement('div'); cab.className = 'texto-fijo-bloque'; cab.textContent = 'Estimados, se actualiza correo.'; contenedor.appendChild(cab);
             const sep0 = document.createElement('hr'); sep0.className = 'plantilla-sep'; contenedor.appendChild(sep0);
             ['co_ruc', 'co_id', 'co_nombre', 'co_correo', 'co_telefono', 'co_terminal'].forEach(id => { const c = p.campos.find(x => x.id === id); contenedor.appendChild(mkInline(c)); });
             const sep1 = document.createElement('hr'); sep1.className = 'plantilla-sep'; contenedor.appendChild(sep1); const pie0 = document.createElement('div'); pie0.className = 'texto-fijo-bloque'; pie0.textContent = 'Tickets previos relacionados: NO'; contenedor.appendChild(pie0);
             const sep2 = document.createElement('hr'); sep2.className = 'plantilla-sep'; contenedor.appendChild(sep2); contenedor.appendChild(mkVertical(p.campos.find(x => x.id === 'co_dice'))); contenedor.appendChild(mkVertical(p.campos.find(x => x.id === 'co_debeDecir')));
-            const sep3 = document.createElement('hr'); sep3.className = 'plantilla-sep'; contenedor.appendChild(sep3); const pie1 = document.createElement('div'); pie1.className = 'texto-fijo-bloque'; pie1.textContent = 'Pasa validación Nivel1'; contenedor.appendChild(pie1);
+            const sep3 = document.createElement('hr'); sep3.className = 'plantilla-sep'; contenedor.appendChild(sep3); const pie1 = document.createElement('div'); pie1.className = 'texto-fijo-bloque'; pie1.textContent = 'Pasa validación Nivel 1'; contenedor.appendChild(pie1);
             setTimeout(() => { const elCorreo = document.getElementById('co_correo'); const elDice = document.getElementById('co_dice'); if (elCorreo && elDice) { if (!elDice.value && elCorreo.value) elDice.value = elCorreo.value; elCorreo.addEventListener('input', () => { elDice.value = elCorreo.value; }); } }, 60);
-        }
-        function renderCAbono(p, contenedor) {
-            const cab = document.createElement('div'); cab.className = 'texto-fijo-bloque'; cab.textContent = 'Estimados, su apoyo con lo siguiente, por favor: Cliente solicita cambiar el tipo de abono,'; contenedor.appendChild(cab);
-            const wMotivo = document.createElement('div'); wMotivo.className = 'campo-vertical'; const lblM = document.createElement('label'); lblM.textContent = 'Motivo de cambio:'; lblM.setAttribute('for', 'ca_motivo'); const inpM = document.createElement('input'); inpM.type = 'text'; inpM.id = 'ca_motivo'; inpM.placeholder = 'descripción...'; wMotivo.appendChild(lblM); wMotivo.appendChild(inpM); contenedor.appendChild(wMotivo);
-            const sep0 = document.createElement('hr'); sep0.className = 'plantilla-sep'; contenedor.appendChild(sep0);
-            const wCambio = document.createElement('div'); wCambio.className = 'campo-vertical'; const lblC = document.createElement('label'); lblC.textContent = 'Cambio de:'; lblC.setAttribute('for', 'ca_cambio'); const inpC = document.createElement('input'); inpC.type = 'text'; inpC.id = 'ca_cambio'; inpC.placeholder = 'T a T'; wCambio.appendChild(lblC); wCambio.appendChild(inpC); contenedor.appendChild(wCambio);
-            const sep1 = document.createElement('hr'); sep1.className = 'plantilla-sep'; contenedor.appendChild(sep1);
-            ['ca_ruc', 'ca_id', 'ca_nombre', 'ca_correo', 'ca_telefono', 'ca_terminal'].forEach(id => { const c = p.campos.find(x => x.id === id); contenedor.appendChild(mkInline(c)); });
-            const sep2 = document.createElement('hr'); sep2.className = 'plantilla-sep'; contenedor.appendChild(sep2); const pie1 = document.createElement('div'); pie1.className = 'texto-fijo-bloque'; pie1.textContent = 'Validación Nivel 1'; contenedor.appendChild(pie1); const pie2 = document.createElement('div'); pie2.className = 'texto-fijo-bloque'; pie2.textContent = 'Tickets previos relacionados: NO'; contenedor.appendChild(pie2);
         }
 
         function copiarPlantilla() {
             if (!plantillaActiva) return;
             const v = id => (document.getElementById(id)?.value || '').trim(); let texto = '';
-            if (plantillaActiva === 'cbancaria') { texto = 'Estimados, se actualiza cuenta de banco en 1era linea según lo solicitado por el vendedor/a:\n\n' + 'NOMBRE: ' + v('cb_nombre') + '\nRUC: ' + v('cb_ruc') + '\nID: ' + v('cb_id') + '\nN Celular de contacto: ' + v('cb_telefono') + '\nPaso la validación Nivel 1\n' + 'Datos de la cuenta bancaria:\nNombre del vendedor/a: ' + v('cb_comercio') + '\nNombre del banco: ' + v('cb_banco') + '\nNumero de cuenta bancaria: ' + v('cb_ncuenta') + '\nNumero de CCI: ' + v('cb_cci') + '\nTipo de cuenta bancaria: ' + v('cb_tcuenta') + '\nTipo de moneda: ' + v('cb_moneda') + '\nNombre de la titularidad: ' + v('cb_titular') + '\n\nDaniel Q. Ramos\nCustomer Care - Call center.'; }
+            if (plantillaActiva === 'cbancaria') { texto = 'Estimados, se actualiza cuenta de banco:\n\n' + 'NOMBRE: ' + v('cb_nombre') + '\nRUC: ' + v('cb_ruc') + '\nID: ' + v('cb_id') + '\nN Celular de contacto: ' + v('cb_telefono') + '\nPaso la validación Nivel 1\n' + 'Datos de la cuenta bancaria:\nNombre del comercio: ' + v('cb_comercio') + '\nNombre del banco: ' + v('cb_banco') + '\nNumero de cuenta bancaria: ' + v('cb_ncuenta') + '\nNumero de CCI: ' + v('cb_cci') + '\nTipo de cuenta bancaria: ' + v('cb_tcuenta') + '\nTipo de moneda: ' + v('cb_moneda') + '\nNombre de la titularidad: ' + v('cb_titular') + '\n\nSaludos:\nDaniel Q. Ramos\nFFVV.'; }
             if (plantillaActiva === 'redpos') { const p = PLANTILLAS.redpos; let bloque = ''; p.preguntas.forEach(q => { bloque += q.num + ' ' + q.label + '\n' + (q.fijo ? q.fijo : v(q.id)) + '\n\n'; }); texto = 'Estimados, su apoyo con lo siguiente, por favor:\n\n' + bloque.trimEnd() + '\n\n' + 'RUC: ' + v('rp_ruc') + '\nID: ' + v('rp_id') + '\nNombre: ' + v('rp_nombre') + '\nCorreo: ' + v('rp_correo') + '\nTeléfono: ' + v('rp_telefono') + '\nTerminal: ' + v('rp_terminal') + '\n\nDaniel Q. Ramos\nCustomer Care - Call center.'; }
-            if (plantillaActiva === 'contometros') { texto = 'Estimados, por favor su apoyo con lo siguiente:\n\n' + 'Motivo de la derivación: Vendedor/a se comunica para poder solicitar contómetros, se valida que no hay campaña de contómetros gratis, por lo que se genera y envía link de pago.\n\n' + 'RUC: ' + v('ct_ruc') + '\nID: ' + v('ct_id') + '\n\nNombre: ' + v('ct_nombre') + '\nCorreo: ' + v('ct_correo') + '\n\nVENDEDOR/A SOLICITA CONTOMETROS: ' + v('ct_solicita') + '\n\n' + 'DIRECCION: ' + v('ct_dir') + '\nREFERENCIA: ' + v('ct_ref') + '\nHORARIO DE ATENCION: ' + v('ct_horario') + '\nCELULAR: ' + v('ct_celular') + '\nPERSONA ENCARGADA: ' + v('ct_encargado') + '\n\n' + 'Tickets previos: No cuenta con tickets previos.\n\nDaniel Q. Ramos\nCustomer Care - Call center.'; }
-            if (plantillaActiva === 'gratis_contometros') { texto = 'Estimados, se genera solicitud de contómetros gratuitos:\n\n' + 'RUC: ' + v('gc_ruc') + '\nID: ' + v('gc_id') + '\n\nNombre: ' + v('gc_nombre') + '\nCorreo: ' + v('gc_correo') + '\n\nVENDEDOR/A SOLICITA CONTOMETROS: ' + v('gc_solicita') + '\n\n' + 'DIRECCION: ' + v('gc_dir') + '\nREFERENCIA: ' + v('gc_ref') + '\nHORARIO DE ATENCION: ' + v('gc_horario') + '\nCELULAR: ' + v('gc_celular') + '\nPERSONA ENCARGADA: ' + v('gc_encargado') + '\n\n' + 'Tickets previos: No cuenta con tickets previos.\n\nDaniel Q. Ramos\nCustomer Care - Call center.'; }
-            if (plantillaActiva === 'correo') { texto = 'Estimados, vendedor/a solicita cambio de correo y se atiende en 1era linea.\n\n' + 'RUC: ' + v('co_ruc') + '\nID: ' + v('co_id') + '\nNombre: ' + v('co_nombre') + '\nCorreo: ' + v('co_correo') + '\nTeléfono: ' + v('co_telefono') + '\nTerminal: ' + v('co_terminal') + '\n\nTickets previos relacionados: NO\n\n' + 'Dice: ' + v('co_dice') + '\nDebe decir: ' + v('co_debeDecir') + '\n\nPasa validación Nivel1\n\nDaniel Q. Ramos\nCustomer Care - Call center.'; }
-            if (plantillaActiva === 'cabono') { texto = 'Estimados, su apoyo con lo siguiente, por favor: Cliente solicita cambiar el tipo de abono, ' + v('ca_motivo') + '\n\n' + 'Cambio de ' + v('ca_cambio') + '\n\n' + 'RUC: ' + v('ca_ruc') + '\nID: ' + v('ca_id') + '\nNombre: ' + v('ca_nombre') + '\nCorreo: ' + v('ca_correo') + '\nTeléfono: ' + v('ca_telefono') + '\nTerminal: ' + v('ca_terminal') + '\n\nValidación Nivel 1\n\nTickets previos relacionados: NO\n\nDaniel Q. Ramos\nCustomer Care - Call center.'; }
+            if (plantillaActiva === 'correo') { texto = 'Estimados, se actualiza correo.\n\n' + 'RUC: ' + v('co_ruc') + '\nID: ' + v('co_id') + '\nNombre: ' + v('co_nombre') + '\nCorreo: ' + v('co_correo') + '\nTeléfono: ' + v('co_telefono') + '\nTerminal: ' + v('co_terminal') + '\n\nTickets previos relacionados: NO\n\n' + 'Dice: ' + v('co_dice') + '\nDebe decir: ' + v('co_debeDecir') + '\n\nPasa validación Nivel 1\n\nSaludos:\nDaniel Q. Ramos\nFFVV.'; }
             copiarTextoP(texto, 'verde', 'COPIADO!');
         }
 
-        function copiarSolicitud() { const v = id => (document.getElementById(id)?.value || '').trim(); const texto = 'Estimados, su apoyo con lo siguiente, por favor:\n\n' + 'RUC: ' + v('b_ruc') + '\nID: ' + v('b_id') + '\nNombre: ' + v('b_nombre') + '\nCorreo: ' + v('b_correo') + '\nTeléfono: ' + v('b_telefono') + '\nTerminal: ' + v('b_terminal') + '\n\nTickets previos relacionados: NO\nPASA VALIDACION N1/N2\n\nDaniel Q. Ramos\nCustomer Care - Call center.'; copiarTextoP(texto, 'azul', 'SOLICITUD COPIADA!'); }
-        function copiarReclamo() { const v = id => (document.getElementById(id)?.value || '').trim(); const texto = 'Estimados, su apoyo, por favor, vendedor/a indica el siguiente reclamo:\n\n' + '1. Descripción del problema principal:\nVendedor/a reclama por\n\n' + '2. ¿Qué acción o proceso realizaba el vendedor/a cuando ocurrió?\nRealizando\n\n' + '3. ¿Cuál fue el impacto generado?\nVendedor/a\n\n' + '4. ¿Cuáles fueron los descartes y validaciones realizadas por el asesor?\nSe valida que\n\n' + '5. Adjuntar evidencias\n\n' + '6. ¿Qué solución espera el vendedor/a?\nSolicita\n\n' + '7. ¿Qué información adicional se necesita para la resolución?\n' + 'RUC: ' + v('b_ruc') + '\nID: ' + v('b_id') + '\nNombre: ' + v('b_nombre') + '\nCorreo: ' + v('b_correo') + '\nTeléfono: ' + v('b_telefono') + '\nTerminal: ' + v('b_terminal') + '\n\n8. Tickets previos relacionados: NO\n\nDaniel Q. Ramos\nCustomer Care - Call center.'; copiarTextoP(texto, 'naranja', 'RECLAMO COPIADO!'); }
+        function copiarSinEscalamiento() { const v = id => (document.getElementById(id)?.value || '').trim(); const texto = 'Estimados, se atiende:\n\n' + 'RUC: ' + v('b_ruc') + '\nID: ' + v('b_id') + '\nNombre: ' + v('b_nombre') + '\nCorreo: ' + v('b_correo') + '\nTeléfono: ' + v('b_telefono') + '\nTerminal: ' + v('b_terminal') + '\n\nTickets previos relacionados: NO\nPASA VALIDACION N1/N2\n\nSaludos:\nDaniel Q. Ramos\nFFVV.'; copiarTextoP(texto, 'azul', 'SIN ESCALAMIENTO COPIADO!'); }
+        function copiarConEscalamiento() { const v = id => (document.getElementById(id)?.value || '').trim(); const texto = 'Estimados, su apoyo en atender el siguiente caso:\n\n' + 'RUC: ' + v('b_ruc') + '\nID: ' + v('b_id') + '\nNombre: ' + v('b_nombre') + '\nCorreo: ' + v('b_correo') + '\nTeléfono: ' + v('b_telefono') + '\nTerminal: ' + v('b_terminal') + '\n\nTickets previos relacionados: NO\nPASA VALIDACION N1/N2\n\nSaludos:\nDaniel Q. Ramos\nFFVV.'; copiarTextoP(texto, 'naranja', 'CON ESCALAMIENTO COPIADO!'); }
 
         function copiarTextoP(texto, colorType, msg) {
             const hacer = () => showToast(msg, colorType);
@@ -2338,7 +2977,7 @@
                 if (plantillaActiva) {
                     const p = PLANTILLAS[plantillaActiva]; const todos = [...(p.campos || []), ...(p.basicos || []), ...(p.preguntas || []).filter(q => !q.fijo)];
                     todos.forEach(c => { const el = document.getElementById(c.id); if (el) { el.value = c.prefijo || ''; autoAjustar(el); } });
-                    ['co_dice', 'co_debeDecir', 'ca_motivo', 'ca_cambio'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+                    ['co_dice', 'co_debeDecir'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
                 }
                 showToast('Formulario limpiado', 'verde');
             });
@@ -2348,13 +2987,23 @@
         window.addEventListener('DOMContentLoaded', () => {
             renderH();
             
-            document.getElementById('entryTime').value = localStorage.getItem('c-entry') || "08:00"; 
-            document.getElementById('lunchTime').value = localStorage.getItem('c-lunch') || "13:00"; 
-            document.getElementById('eodTime').value = localStorage.getItem('c-eod') || "18:00"; 
             actualizarTodosLosContadores();
             setInterval(actualizarTodosLosContadores, 1000);
             
             renderWpTemplates();
+            renderTipTemplates();
+
+            // Persistencia de notas en localStorage
+            const noteImp = document.getElementById('note-imp');
+            const noteBas = document.getElementById('note-bas');
+            if (noteImp) {
+                noteImp.value = localStorage.getItem('c-note-imp') || '';
+                noteImp.addEventListener('input', () => localStorage.setItem('c-note-imp', noteImp.value));
+            }
+            if (noteBas) {
+                noteBas.value = localStorage.getItem('c-note-bas') || '';
+                noteBas.addEventListener('input', () => localStorage.setItem('c-note-bas', noteBas.value));
+            }
 
             document.addEventListener('keydown', (e) => {
                 if (e.key >= '1' && e.key <= '7' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
